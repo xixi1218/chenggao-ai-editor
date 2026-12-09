@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 340" width="980" height="340" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="grok" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="340" rx="16" fill="url(#bg)"/>
+  <text x="36" y="42" fill="#f8fafc" font-size="20" font-weight="700">Chenggao AI Editor — Citation-Grounded Block Diff Pipeline</text>
+  <text x="36" y="66" fill="#94a3b8" font-size="13">Next.js 16 + Cloudflare Workers/D1 + xAI Grok API (api.x.ai/v1/chat/completions)</text>
+
+  <!-- Node 1: Editor State -->
+  <rect x="36" y="100" width="195" height="175" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="52" y="128" fill="#38bdf8" font-size="12" font-weight="700">1. EDITOR CANVAS</text>
+  <text x="52" y="152" fill="#f8fafc" font-size="14" font-weight="600">Unlocked Blocks</text>
+  <text x="52" y="172" fill="#cbd5e1" font-size="11.5">• Paragraph / Quote IDs</text>
+  <text x="52" y="191" fill="#cbd5e1" font-size="11.5">• Inline [1][2] Citations</text>
+  <rect x="50" y="208" width="166" height="50" rx="8" fill="#0f172a" stroke="#475569"/>
+  <text x="60" y="228" fill="#fbbf24" font-size="11" font-weight="600">Locked Fact Blocks</text>
+  <text x="60" y="246" fill="#94a3b8" font-size="10.5">Read-only context only</text>
+
+  <line x1="231" y1="188" x2="269" y2="188" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Node 2: API Route -->
+  <rect x="275" y="100" width="195" height="175" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="291" y="128" fill="#38bdf8" font-size="12" font-weight="700">2. POST /api/ai</text>
+  <text x="291" y="152" fill="#f8fafc" font-size="14" font-weight="600">Strict Schema Guard</text>
+  <text x="291" y="174" fill="#cbd5e1" font-size="11.5">• Prompt-injection fence</text>
+  <text x="291" y="193" fill="#cbd5e1" font-size="11.5">• Block ID allowlist</text>
+  <text x="291" y="212" fill="#cbd5e1" font-size="11.5">• 55s timeout &amp; size cap</text>
+  <text x="291" y="236" fill="#34d399" font-size="11" font-weight="600">app/api/ai/route.ts</text>
+
+  <line x1="470" y1="188" x2="508" y2="188" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Node 3: xAI Grok -->
+  <rect x="514" y="100" width="200" height="175" rx="12" fill="url(#grok)"/>
+  <text x="530" y="128" fill="#e0f2fe" font-size="12" font-weight="700">3. xAI GROK API</text>
+  <text x="530" y="154" fill="#ffffff" font-size="15" font-weight="700">grok-4 / grok-3-mini</text>
+  <text x="530" y="178" fill="#e0f2fe" font-size="11.5">api.x.ai/v1/chat/completions</text>
+  <rect x="528" y="196" width="172" height="62" rx="8" fill="rgba(15,23,42,0.45)"/>
+  <text x="538" y="216" fill="#f8fafc" font-size="11" font-weight="600">Structured JSON Output</text>
+  <text x="538" y="235" fill="#bae6fd" font-size="10.5">{ summary, changes[] }</text>
+  <text x="538" y="250" fill="#bae6fd" font-size="10.5">BYOK · Zero server storage</text>
+
+  <line x1="714" y1="188" x2="752" y2="188" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Node 4: Citation Audit & Human Diff -->
+  <rect x="758" y="100" width="186" height="175" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="774" y="128" fill="#34d399" font-size="12" font-weight="700">4. DIFF &amp; CITATION AUDIT</text>
+  <text x="774" y="152" fill="#f8fafc" font-size="14" font-weight="600">Side-by-Side Review</text>
+  <text x="774" y="174" fill="#cbd5e1" font-size="11.5">• Flags dropped [n] refs</text>
+  <text x="774" y="193" fill="#cbd5e1" font-size="11.5">• Per-block Accept / Keep</text>
+  <text x="774" y="212" fill="#cbd5e1" font-size="11.5">• 20-step Version History</text>
+  <text x="774" y="236" fill="#fbbf24" font-size="11" font-weight="600">WeChat / HTML / MD Export</text>
+
+  <text x="36" y="312" fill="#64748b" font-size="11.5">No silent auto-overwrite: locked fact blocks stay read-only and every accepted edit triggers manual fact-review flagging.</text>
+</svg>
